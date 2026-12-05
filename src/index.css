@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* ───────── Fonts (latin subsets only, inlined by the single-file build) ───────── */
+@font-face {
+  font-family: "Unbounded Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("../node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* ───────── Design tokens ───────── */
+@theme {
+  --font-display: "Unbounded Variable", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Space Grotesk Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #030007;
+  --color-ink: #09050f;
+  --color-volt: #9d4dff;
+  --color-plasma: #24d8ff;
+  --color-acid: #c6ff2b;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@property --a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ───────── Base ───────── */
+html {
+  background: #030007;
+  color: #f3efff;
+  scrollbar-width: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #030007;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-acid);
+  color: #000;
+}
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ───────── Glass + glow primitives ───────── */
+.glass {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015) 60%),
+    rgba(9, 4, 18, 0.58);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 30px 80px -30px rgba(0, 0, 0, 0.9);
+}
+
+.neon-border {
+  position: relative;
+}
+.neon-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--a),
+    transparent 0 55%,
+    var(--color-plasma),
+    var(--color-volt),
+    var(--color-acid),
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-a 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes spin-a {
+  to {
+    --a: 360deg;
+  }
+}
+
+/* Outline text: set the stroke colour with --outline (defaults to soft white). */
+@layer utilities {
+  /* paint-order puts the fill over the inner half of the stroke, hiding the
+     overlapping-contour artifacts that variable fonts show when stroked. */
+  .text-outline {
+    color: var(--outline-fill, #030007);
+    -webkit-text-stroke: 3px var(--outline, rgba(255, 255, 255, 0.92));
+    paint-order: stroke fill;
+  }
+  .text-outline-thin {
+    color: var(--outline-fill, #030007);
+    -webkit-text-stroke: 2px var(--outline, rgba(255, 255, 255, 0.6));
+    paint-order: stroke fill;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-volt), var(--color-plasma) 50%, var(--color-acid));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-pan 6s ease-in-out infinite alternate;
+  }
+}
+@keyframes gradient-pan {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* ───────── Grain ───────── */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { background-position: 0 0; }
+  20% { background-position: -60px 40px; }
+  40% { background-position: 80px -70px; }
+  60% { background-position: -40px -90px; }
+  80% { background-position: 100px 60px; }
+  100% { background-position: 0 0; }
+}
+@media (max-width: 767px) {
+  .grain {
+    animation: none;
+    opacity: 0.07;
+  }
+}
+
+/* ───────── Glitch ───────── */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+.glitch::before {
+  color: var(--color-plasma);
+  animation: glitch-a 5s infinite steps(1);
+}
+.glitch::after {
+  color: var(--color-acid);
+  animation: glitch-b 5s infinite steps(1);
+}
+@keyframes glitch-a {
+  0%, 86%, 100% { opacity: 0; transform: translate(0); }
+  87% { opacity: 1; transform: translate(-6px, 2px); clip-path: inset(10% 0 62% 0); }
+  89% { opacity: 1; transform: translate(7px, -2px); clip-path: inset(52% 0 20% 0); }
+  91% { opacity: 1; transform: translate(-4px, 3px); clip-path: inset(74% 0 4% 0); }
+  93% { opacity: 1; transform: translate(3px, 0); clip-path: inset(30% 0 44% 0); }
+  95% { opacity: 0; }
+}
+@keyframes glitch-b {
+  0%, 87%, 100% { opacity: 0; transform: translate(0); }
+  88% { opacity: 1; transform: translate(6px, -2px); clip-path: inset(60% 0 12% 0); }
+  90% { opacity: 1; transform: translate(-7px, 2px); clip-path: inset(8% 0 70% 0); }
+  92% { opacity: 1; transform: translate(4px, -3px); clip-path: inset(40% 0 38% 0); }
+  94% { opacity: 1; transform: translate(-2px, 0); clip-path: inset(80% 0 2% 0); }
+  96% { opacity: 0; }
+}
+
+/* ───────── Misc keyframes ───────── */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes pulse-out {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes scan-y {
+  0% { transform: translateY(-10%); }
+  100% { transform: translateY(110%); }
+}
+@keyframes grid-move {
+  to { background-position: 0 56px; }
+}
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+@keyframes bar-pulse {
+  0%, 100% { transform: scaleY(0.82); }
+  50% { transform: scaleY(1); }
+}
+@keyframes wave-shift {
+  to { transform: translateX(-50%); }
+}
+@keyframes cube-spin {
+  from { transform: rotateX(-24deg) rotateY(0deg); }
+  to { transform: rotateX(-24deg) rotateY(360deg); }
+}
+@keyframes window-flicker {
+  0%, 100% { opacity: 0.9; }
+  45% { opacity: 0.15; }
+  60% { opacity: 1; }
+}
+@keyframes sun-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.spin-slow { animation: spin-slow 24s linear infinite; }
+.spin-rev { animation: spin-rev 30s linear infinite; }
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+.hide-scroll {
+  scrollbar-width: none;
+}
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* range slider */
+input[type="range"].neon-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+input[type="range"].neon-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-acid);
+  box-shadow: 0 0 14px var(--color-acid);
+  border: 0;
+}
+input[type="range"].neon-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-acid);
+  box-shadow: 0 0 14px var(--color-acid);
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .glitch::before,
+  .glitch::after {
+    animation: none;
+  }
+}
