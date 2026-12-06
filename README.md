@@ -27,7 +27,7 @@ NEONVERSE is an experimental futuristic web experience inspired by cyberpunk aes
 
 Clone the repository:
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://codewith-mohit7.github.io/neonverse/
 
 Navigate into the project:
 
